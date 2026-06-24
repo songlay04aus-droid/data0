@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบฟอร์มข้อมูลเพิ่มเติม — วีซ่าออสเตรเลีย</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #1a2e4a;
+    --navy-mid: #243c5e;
+    --blue-accent: #2d6da3;
+    --blue-light: #e8f1f9;
+    --gold: #c8922a;
+    --red-warn: #c0392b;
+    --green-ok: #1e6e45;
+    --gray-label: #4a5568;
+    --gray-line: #cbd5e0;
+    --gray-bg: #f7f9fc;
+    --white: #ffffff;
+    --text-main: #1a202c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; }
+    .no-print { display: none !important; }
+    #admin-dashboard { background: white; }
+    .section-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .page-header { position: relative; }
+  }
+
+  /* ── Top bar ── */
+  .top-bar {
+    background: var(--navy);
+    color: white;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    font-family: 'Inter', sans-serif;
+  }
+  .top-bar .flag { font-size: 22px; margin-right: 8px; }
+  .top-bar .title-wrap { display: flex; align-items: center; }
+  .top-bar .sub { opacity: 0.65; margin-left: 12px; font-size: 11px; }
+
+  /* ── Page wrapper ── */
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 28px 32px 22px;
+    margin-bottom: 0;
+  }
+  .page-header .doc-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .page-header .th-sub {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+  .required-note {
+    background: rgba(200,146,42,0.18);
+    border-left: 3px solid var(--gold);
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #fff;
+    margin-top: 14px;
+    border-radius: 4px;
+  }
+
+  /* ── Section card ── */
+  .section-card {
+    background: var(--white);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 16px rgba(26,46,74,0.09);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .section-card + .section-card {
+    border-radius: 10px;
+  }
+  .section-card:first-of-type { border-radius: 0 0 10px 10px; }
+
+  /* ── Chapter banner ── */
+  .chapter-banner {
+    background: var(--navy-mid);
+    color: white;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .chapter-num {
+    background: var(--gold);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .chapter-title-th { font-size: 17px; font-weight: 700; }
+  .chapter-title-en { font-size: 11px; opacity: 0.65; font-family: 'Inter', sans-serif; margin-top: 1px; }
+
+  /* ── Sub-section header ── */
+  .subsection {
+    padding: 18px 28px 0;
+    border-top: 1px solid var(--gray-line);
+  }
+  .subsection:first-of-type { border-top: none; }
+  .subsection-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--blue-light);
+    font-family: 'Inter', sans-serif;
+  }
+  .subsection-title .th { font-family: 'Sarabun', sans-serif; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--navy); margin-bottom: 2px; font-weight: 600; }
+
+  /* ── Field groups ── */
+  .field-group {
+    padding: 0 28px 20px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .field-row.single { grid-template-columns: 1fr; }
+  .field-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field-item { display: flex; flex-direction: column; }
+
+  label.field-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gray-label);
+    margin-bottom: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  label.field-label .th-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  label.field-label .en-label {
+    font-size: 11px;
+    color: #718096;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+  }
+  .required-star { color: var(--gold); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    border: 1.5px solid var(--gray-line);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--blue-accent);
+    box-shadow: 0 0 0 3px rgba(45,109,163,0.12);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* ── Checkbox / Radio options ── */
+  .options-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 6px;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .option-item input[type="checkbox"],
+  .option-item input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--blue-accent);
+    cursor: pointer;
+  }
+  .option-text .th { display: block; font-size: 13.5px; font-weight: 500; }
+  .option-text .en { display: block; font-size: 11px; color: #718096; font-family: 'Inter', sans-serif; }
+
+  /* ── Notice / Guidance boxes ── */
+  .notice-box {
+    margin: 0 28px 20px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .notice-box.info { background: var(--blue-light); border-left: 4px solid var(--blue-accent); color: #1a3a5c; }
+  .notice-box.warn { background: #fff8e6; border-left: 4px solid var(--gold); color: #7a5200; }
+  .notice-box.danger { background: #fdf0ef; border-left: 4px solid var(--red-warn); color: #7a1e1e; }
+  .notice-box .en { font-size: 11px; opacity: 0.75; margin-top: 4px; font-family: 'Inter', sans-serif; font-style: italic; }
+
+  /* ── Checklist table (page 41-42) ── */
+  .checklist-table { width: 100%; border-collapse: collapse; }
+  .checklist-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .checklist-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-line);
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+  .checklist-table tr:nth-child(even) td { background: var(--blue-light); }
+  .checklist-table .doc-num {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--blue-accent);
+    font-size: 13px;
+  }
+  .checklist-table .req-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  .req-badge.required { background: #fdf0ef; color: var(--red-warn); border: 1px solid #f5c6c0; }
+  .req-badge.ifapplicable { background: #eef6ef; color: var(--green-ok); border: 1px solid #b2d8b8; }
+  .checklist-attach { display: flex; gap: 10px; align-items: center; }
+  .checklist-attach label { display: flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; }
+
+  /* ── Page divider ── */
+  .page-divider {
+    background: var(--navy);
+    color: white;
+    padding: 10px 28px;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    border-radius: 10px;
+    margin: 24px 0 0;
+  }
+
+  /* ── Footer actions ── */
+  .form-footer {
+    background: white;
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 16px rgba(26,46,74,0.09);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: 'Sarabun', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-accent); }
+  .btn-secondary {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 10px 24px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: 'Sarabun', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--blue-light); }
+
+  @media (max-width: 600px) {
+    .page-wrap { padding: 12px 6px 40px; }
+    .field-row { grid-template-columns: 1fr; }
+    .field-row.thirds { grid-template-columns: 1fr; }
+    .chapter-banner { padding: 14px 16px; }
+    .field-group { padding: 0 14px 16px; }
+    .subsection { padding: 14px 14px 0; }
+    .notice-box { margin: 0 14px 16px; }
+    .checklist-table td, .checklist-table th { padding: 8px 8px; }
+  }
+
+  /* ── Additions for Admin / Submit ── */
+  .hidden-login { cursor: pointer; transition: opacity 0.2s; }
+  .hidden-login:hover { opacity: 1 !important; text-decoration: underline; }
+  
+  #login-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; }
+  .login-box { background: white; padding: 30px; border-radius: 10px; width: 320px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+  .login-box h3 { margin-bottom: 20px; color: var(--navy); font-size: 18px; text-align: center; }
+  .login-box input { margin-bottom: 15px; width: calc(100% - 24px); }
+  .login-box button { width: 100%; margin-bottom: 10px; }
+  
+  #admin-dashboard { display: none; max-width: 1200px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 16px rgba(0,0,0,0.1); }
+  .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--gray-line); }
+  .admin-table-wrap { overflow-x: auto; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .admin-table th, .admin-table td { border: 1px solid var(--gray-line); padding: 10px; text-align: left; }
+  .admin-table th { background: var(--navy); color: white; font-family: 'Inter', sans-serif; }
+  .admin-table tr:hover td { background: var(--gray-bg); }
+  
+  .btn-success { background: var(--green-ok); color: white; border: none; padding: 12px 28px; border-radius: 7px; font-size: 15px; font-family: 'Sarabun', sans-serif; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  .btn-success:hover { background: #155032; }
+  
+  #loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 9999; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: var(--navy); flex-direction: column; gap: 15px; }
+</style>
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div>⏳ กำลังส่งข้อมูล... / Submitting Data...</div>
+  <div style="font-size: 14px; font-weight: normal; color: var(--gray-label);">โปรดรอสักครู่ / Please wait</div>
+</div>
+
+<div id="login-modal">
+  <div class="login-box">
+    <h3>🔒 Admin Login</h3>
+    <input type="text" id="admin_user" placeholder="Username" autocomplete="off">
+    <input type="password" id="admin_pass" placeholder="Password">
+    <p id="login-error" style="color:red; font-size:12px; display:none; margin-top:-10px; margin-bottom:15px;">Invalid credentials</p>
+    <button class="btn-primary" onclick="verifyAdmin()">Login</button>
+    <button class="btn-secondary" onclick="closeAdminLogin()">Cancel</button>
+  </div>
+</div>
+
+<div id="admin-dashboard">
+  <div class="admin-header no-print">
+    <h2>📊 Admin Dashboard (Australia Visa)</h2>
+    <div>
+      <a href="https://docs.google.com/spreadsheets/d/128itNTPotKdORGJhJRyyGeJlMkzplSfYs2jGMd8isGw/edit?usp=sharing" target="_blank" class="btn-success" style="text-decoration:none; display:inline-block; margin-right:8px; padding:10px 24px;">📄 เปิด Google Sheet</a>
+      <button class="btn-primary" onclick="window.print()">🖨️ Print Records</button>
+      <button class="btn-secondary" onclick="logoutAdmin()">🚪 Logout</button>
+    </div>
+  </div>
+  <div class="notice-box info no-print" style="margin:0 0 20px 0;">
+    ตารางด้านล่างแสดงข้อมูลล่าสุดที่ถูกบันทึกไว้ในเครื่อง (Local Storage) หากต้องการดูข้อมูลทั้งหมดแบบเรียลไทม์ โปรดกดปุ่ม "เปิด Google Sheet" ด้านบน
+  </div>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>วันที่ส่งข้อมูล / Date</th>
+          <th>นามสกุล / Surname</th>
+          <th>ชื่อตัวทั้งหมด / Given Names</th>
+          <th>โทรศัพท์มือถือ / Mobile</th>
+          <th>อีเมล / Email</th>
+          <th>เลขหนังสือเดินทาง / Passport No.</th>
+        </tr>
+      </thead>
+      <tbody id="admin-data-body">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="main-content">
+<div class="top-bar no-print">
+  <div class="title-wrap">
+    <span class="flag">AUS</span>
+    <span><strong>REPUBLIC OF AUSTRALIA — VISA APPLICATION</strong><span class="sub">Supplementary Information Form for Parent / Legal Guardian of Student</span></span>
+  </div>
+  <span class="hidden-login" onclick="openAdminLogin()" title="Admin Login" style="opacity:0.6;">CONFIDENTIAL — GDPR Protected 🔒</span>
+</div>
+
+<form id="visaForm" onsubmit="event.preventDefault(); submitData();">
+<div class="page-wrap">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PAGE HEADER -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="doc-label">Australia National Visa Type D · แบบฟอร์มข้อมูลเพิ่มเติม</div>
+  <h1>แบบฟอร์มให้ข้อมูลเพิ่มเติม<br><span style="font-weight:300;font-size:17px;">Supplementary Information Form</span></h1>
+  <div class="th-sub">สำหรับผู้ปกครอง / ผู้ดูแลตามกฎหมายของนักเรียน<br><span style="font-size:11px;opacity:0.6;font-family:'Inter';">For Parent / Legal Guardian of Student</span></div>
+  <div class="required-note">
+    ★ = จำเป็นต้องกรอก (Required field) &nbsp;|&nbsp; กรอกทุกข้อด้วยตัวอักษรพิมพ์ใหญ่ หรือภาษาไทยที่ชัดเจน<br>
+    <span style="font-size:11px;font-style:italic;opacity:0.8;">Complete all required fields in BLOCK LETTERS or clear Thai text.</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 01 — GUARDIAN PERSONAL INFORMATION (หน้า 2-5) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-card">
+  <div class="chapter-banner">
+    <div class="chapter-num">01</div>
+    <div>
+      <div class="chapter-title-th">ข้อมูลส่วนตัวของผู้ปกครอง</div>
+      <div class="chapter-title-en">Guardian Personal Information — Full legal identity details as shown in your passport</div>
+    </div>
+  </div>
+
+  <!-- 1.1 Full Legal Name -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.1 ชื่อตามกฎหมายฉบับเต็ม</div>
+      1.1 Full Legal Name
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">นามสกุล <span class="required-star">★</span></span>
+          <span class="en-label">Family Name (Surname)</span>
+        </label>
+        <input type="text" name="surname" placeholder="นามสกุลตามหนังสือเดินทาง / As in passport">
+      </div>
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">ชื่อตัวทั้งหมด <span class="required-star">★</span></span>
+          <span class="en-label">All Given Names</span>
+        </label>
+        <input type="text" name="given_names" placeholder="ชื่อตัวทั้งหมด / All given names">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">ชื่อเดิม / ชื่อก่อนแต่งงาน</span>
+          <span class="en-label">Former / Maiden Name</span>
+        </label>
+        <input type="text" name="maiden_name" placeholder="ถ้ามี / If applicable">
+      </div>
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">ชื่อในอักษรท้องถิ่น</span>
+          <span class="en-label">Name as it appears in native script</span>
+        </label>
+        <input type="text" name="native_name" placeholder="เช่น ชื่อภาษาไทย / e.g. Thai name">
+      </div>
+    </div>
+    <div class="notice-box info">
+      ชื่อต้องตรงกับที่ปรากฏในหนังสือเดินทางปัจจุบันทุกประการ หากหนังสือเดินทางระบุชื่อต่างจากบัตรประชาชน กรุณาแนบจดหมายชี้แจง<br>
+      <span class="en">Your name must exactly match the name printed in your current passport. If different from your national ID, please attach an explanation letter.</span>
+    </div>
+  </div>
+
+  <!-- 1.2 Date, Place & Country of Birth -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.2 วัน เดือน ปีเกิด / สถานที่เกิด</div>
+      1.2 Date, Place &amp; Country of Birth
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">วันเกิด <span class="required-star">★</span></span>
+          <span class="en-label">Date of Birth (DD/MM/YYYY)</span>
+        </label>
+        <input type="text" name="dob" placeholder="วว/ดด/ปปปป">
+      </div>
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">เมือง/จังหวัดที่เกิด <span class="required-star">★</span></span>
+          <span class="en-label">Place of Birth (City / Town)</span>
+        </label>
+        <input type="text" name="birth_city">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">จังหวัด/รัฐที่เกิด</span>
+          <span class="en-label">Province / Region of Birth</span>
+        </label>
+        <input type="text" name="birth_region">
+      </div>
+      <div class="field-item">
+        <label class="field-label">
+          <span class="th-label">ประเทศที่เกิด <span class="required-star">★</span></span>
+          <span class="en-label">Country of Birth</span>
+        </label>
+        <input type="text" name="birth_country">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 Gender, Civil Status & Religion -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.3 เพศ / สถานะทางแพ่ง / ศาสนา</div>
+      1.3 Gender, Civil Status &amp; Religion
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เพศ <span class="required-star">★</span></span><span class="en-label">Gender</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="gender" value="male"><span class="option-text"><span class="th">ชาย</span><span class="en">Male</span></span></label>
+        <label class="option-item"><input type="radio" name="gender" value="female"><span class="option-text"><span class="th">หญิง</span><span class="en">Female</span></span></label>
+        <label class="option-item"><input type="radio" name="gender" value="other"><span class="option-text"><span class="th">อื่น ๆ</span><span class="en">Non-binary / Other</span></span></label>
+        <label class="option-item"><input type="radio" name="gender" value="not_state"><span class="option-text"><span class="th">ไม่ระบุ</span><span class="en">Prefer not to state</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">สถานะทางแพ่ง <span class="required-star">★</span></span><span class="en-label">Marital / Civil Status</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="marital" value="single"><span class="option-text"><span class="th">โสด</span><span class="en">Single</span></span></label>
+        <label class="option-item"><input type="radio" name="marital" value="married"><span class="option-text"><span class="th">แต่งงาน</span><span class="en">Married</span></span></label>
+        <label class="option-item"><input type="radio" name="marital" value="civil"><span class="option-text"><span class="th">คู่ชีวิต</span><span class="en">Civil Partnership</span></span></label>
+        <label class="option-item"><input type="radio" name="marital" value="divorced"><span class="option-text"><span class="th">หย่าร้าง</span><span class="en">Divorced</span></span></label>
+        <label class="option-item"><input type="radio" name="marital" value="separated"><span class="option-text"><span class="th">แยกกันอยู่</span><span class="en">Separated</span></span></label>
+        <label class="option-item"><input type="radio" name="marital" value="widowed"><span class="option-text"><span class="th">หม้าย</span><span class="en">Widowed</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันที่สมรส (ถ้ามี)</span><span class="en-label">Date of Marriage (if applicable)</span></label>
+        <input type="text" name="marriage_date" placeholder="วว/ดด/ปปปป">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สถานที่สมรส (เมือง, ประเทศ)</span><span class="en-label">Place of Marriage (City, Country)</span></label>
+        <input type="text" name="marriage_place">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อคู่สมรส / คู่ชีวิต</span><span class="en-label">Spouse / Partner Full Name (if married or in civil partnership)</span></label>
+        <input type="text" name="spouse_name">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สัญชาติคู่สมรส</span><span class="en-label">Spouse / Partner Nationality</span></label>
+        <input type="text" name="spouse_nationality">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 Nationality & Citizenship -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.4 สัญชาติ / ความเป็นพลเมือง</div>
+      1.4 Nationality &amp; Citizenship
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สัญชาติ/ความเป็นพลเมืองปัจจุบัน <span class="required-star">★</span></span><span class="en-label">Current Nationality / Citizenship</span></label>
+        <input type="text" name="nationality">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สัญชาติตอนเกิด (ถ้าต่างจากปัจจุบัน)</span><span class="en-label">Nationality at Birth (if different)</span></label>
+        <input type="text" name="nationality_birth">
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณมีสัญชาติคู่หรือหลายสัญชาติหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you hold dual or multiple nationalities?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="dual_nat" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="dual_nat" value="no"><span class="option-text"><span class="th">ไม่ใช่</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สัญชาติที่ 2 / ที่ 3</span><span class="en-label">Second / Third Nationality</span></label>
+        <input type="text" name="second_nationality">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เลขบัตรประจำตัวประชาชน</span><span class="en-label">National Identity Card Number</span></label>
+        <input type="text" name="id_number">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เลขประจำตัวผู้เสียภาษี (ประเทศบ้านเกิด)</span><span class="en-label">Tax Identification Number (home country)</span></label>
+        <input type="text" name="tax_id">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 Home Address -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.5 ที่อยู่ในประเทศบ้านเกิด &amp; ข้อมูลติดต่อ</div>
+      1.5 Home Country Address &amp; Contact
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ที่อยู่บ้านถาวรทั้งหมด <span class="required-star">★</span></span><span class="en-label">Full Permanent Home Address (house/flat no., street, district)</span></label>
+        <input type="text" name="home_address" placeholder="บ้านเลขที่ / ซอย / ถนน / แขวง">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เมือง / อำเภอ <span class="required-star">★</span></span><span class="en-label">City / Town</span></label>
+        <input type="text" name="city">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">จังหวัด / รัฐ <span class="required-star">★</span></span><span class="en-label">Province / State</span></label>
+        <input type="text" name="province">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">รหัสไปรษณีย์ <span class="required-star">★</span></span><span class="en-label">Postal / ZIP Code</span></label>
+        <input type="text" name="postal_code">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเทศ <span class="required-star">★</span></span><span class="en-label">Country</span></label>
+        <input type="text" name="country">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">อาศัยอยู่ที่ที่อยู่นี้มานานเท่าใด? <span class="required-star">★</span></span><span class="en-label">How long have you resided at this address?</span></label>
+        <input type="text" name="residence_duration" placeholder="เช่น 5 ปี / e.g. 5 years">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">โทรศัพท์มือถือ (รวมรหัสประเทศ) <span class="required-star">★</span></span><span class="en-label">Mobile Phone (with country code)</span></label>
+        <input type="tel" name="mobile" placeholder="+66 8X XXXX XXXX">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">โทรศัพท์บ้าน (รวมรหัสประเทศ)</span><span class="en-label">Home / Landline (with country code)</span></label>
+        <input type="tel" name="landline" placeholder="+66 2X XXXX XXXX">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">อีเมลหลัก <span class="required-star">★</span></span><span class="en-label">Primary Email Address</span></label>
+        <input type="email" name="email_primary">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">อีเมลสำรอง</span><span class="en-label">Alternative Email Address</span></label>
+        <input type="email" name="email_alt">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เบอร์ WhatsApp / Line / WeChat</span><span class="en-label">WhatsApp / Line / WeChat Number</span></label>
+        <input type="text" name="messaging">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.6 Emergency Contact -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.6 ผู้ติดต่อฉุกเฉิน (ผู้ที่ไม่เดินทางไปด้วย)</div>
+      1.6 Emergency Contact (not travelling with you)
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อ-นามสกุลผู้ติดต่อฉุกเฉิน <span class="required-star">★</span></span><span class="en-label">Full Name of Emergency Contact</span></label>
+        <input type="text" name="emergency_name">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ความสัมพันธ์กับผู้ยื่นคำขอ <span class="required-star">★</span></span><span class="en-label">Relationship to Applicant</span></label>
+        <input type="text" name="emergency_relation" placeholder="เช่น พี่ชาย / e.g. Sibling">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">โทรศัพท์ (รวมรหัสประเทศ) <span class="required-star">★</span></span><span class="en-label">Phone Number (with country code)</span></label>
+        <input type="tel" name="emergency_phone" placeholder="+66 8X XXXX XXXX">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">อีเมล</span><span class="en-label">Email Address</span></label>
+        <input type="email" name="emergency_email">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ที่อยู่ผู้ติดต่อฉุกเฉิน</span><span class="en-label">Address of Emergency Contact</span></label>
+        <input type="text" name="emergency_address">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.7 Biometric Data Consent -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">1.7 การยินยอมเก็บข้อมูลชีวมิติ</div>
+      1.7 Biometric Data Consent
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="notice-box info">
+      ตามข้อบังคับ (EC) ฉบับที่ 810/2009 ข้อมูลชีวมิติ (ลายนิ้วมือและภาพถ่ายดิจิทัล) จะถูกเก็บที่สถานทูต/กงสุลในวันนัดหมายยื่นวีซ่า ข้อมูลนี้จัดเก็บไว้ในระบบสารสนเทศวีซ่า (VIS)<br>
+      <span class="en">In accordance with Regulation (EC) No 810/2009, biometric data (fingerprints and digital photograph) will be collected at the Embassy/Consulate during your visa appointment. This data is stored in the Visa Information System (VIS).</span>
+    </div>
+    <div class="field-item">
+      <label class="field-label"><span class="th-label">ฉันยินยอมให้เก็บและบันทึกข้อมูลชีวมิติ <span class="required-star">★</span></span><span class="en-label">I consent to the collection and storage of my biometric data</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="biometric" value="consent"><span class="option-text"><span class="th">ใช่ ฉันยินยอม</span><span class="en">Yes, I consent</span></span></label>
+        <label class="option-item"><input type="radio" name="biometric" value="prev"><span class="option-text"><span class="th">เคยให้ข้อมูลไว้แล้ว — หมายเลขสติกเกอร์:</span><span class="en">I have previously submitted biometrics — sticker no.:</span></span></label>
+      </div>
+      <input type="text" name="biometric_sticker" placeholder="หมายเลขสติกเกอร์ / Sticker number" style="margin-top:8px;">
+    </div>
+  </div>
+</div><!-- /section-card 01 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 02 — PASSPORT & TRAVEL DOCUMENTS (หน้า 6-9) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-divider">หมวดที่ 02 — เอกสารหนังสือเดินทาง / Section 02 — Passport &amp; Travel Documents</div>
+<div class="section-card" style="border-radius:0 0 10px 10px;margin-top:0;">
+  <div class="chapter-banner">
+    <div class="chapter-num">02</div>
+    <div>
+      <div class="chapter-title-th">หนังสือเดินทาง &amp; เอกสารเดินทาง</div>
+      <div class="chapter-title-en">Passport &amp; Travel Documents — Provide details of all passports currently held</div>
+    </div>
+  </div>
+
+  <!-- 2.1 Current Passport -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">2.1 หนังสือเดินทางหลัก/ปัจจุบัน</div>
+      2.1 Current / Primary Passport
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เลขที่หนังสือเดินทาง <span class="required-star">★</span></span><span class="en-label">Passport Number</span></label>
+        <input type="text" name="passport_no">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเภทหนังสือเดินทาง <span class="required-star">★</span></span><span class="en-label">Type of Passport (e.g. Ordinary, Official, Diplomatic, Special)</span></label>
+        <input type="text" name="passport_type" placeholder="เช่น ธรรมดา / Ordinary">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเทศที่ออก <span class="required-star">★</span></span><span class="en-label">Country of Issue</span></label>
+        <input type="text" name="passport_country">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">หน่วยงานที่ออก</span><span class="en-label">Issuing Authority / Office</span></label>
+        <input type="text" name="passport_authority">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันที่ออก <span class="required-star">★</span></span><span class="en-label">Date of Issue (DD/MM/YYYY)</span></label>
+        <input type="text" name="passport_issue_date" placeholder="วว/ดด/ปปปป">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันหมดอายุ <span class="required-star">★</span></span><span class="en-label">Date of Expiry (DD/MM/YYYY)</span></label>
+        <input type="text" name="passport_expiry" placeholder="วว/ดด/ปปปป">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เมืองที่ออก</span><span class="en-label">Place of Issue (City)</span></label>
+        <input type="text" name="passport_issue_city">
+      </div>
+    </div>
+    <div class="notice-box warn">
+      ⚠ หนังสือเดินทางต้องมีอายุใช้งานเหลืออย่างน้อย 6 เดือน นับจากวันที่ตั้งใจเดินทางออกจากประเทศ<br>
+      <span class="en">Your passport must remain valid for at least six (6) months beyond the intended duration of stay. Passports expiring within 6 months from your planned entry date will not be accepted.</span>
+    </div>
+  </div>
+
+  <!-- 2.2 Additional Passports -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">2.2 หนังสือเดินทางเล่มอื่นที่ถืออยู่</div>
+      2.2 Additional Passports
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">ขณะนี้คุณมีหนังสือเดินทางเล่มอื่นอีกหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you currently hold any additional passports?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="add_passport" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="add_passport" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เลขที่หนังสือเดินทางเล่มที่ 2</span><span class="en-label">Second Passport Number</span></label>
+        <input type="text" name="passport2_no">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเทศที่ออก</span><span class="en-label">Country of Issue</span></label>
+        <input type="text" name="passport2_country">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันที่ออก</span><span class="en-label">Issue Date (DD/MM/YYYY)</span></label>
+        <input type="text" name="passport2_issue" placeholder="วว/ดด/ปปปป">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันหมดอายุ</span><span class="en-label">Expiry Date (DD/MM/YYYY)</span></label>
+        <input type="text" name="passport2_expiry" placeholder="วว/ดด/ปปปป">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Previous Travel to Schengen -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">2.3 การเดินทางเข้าพื้นที่เชงเก้นก่อนหน้า</div>
+      2.3 Previous Travel to Schengen Area
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยเดินทางไปออสเตรเลียหรือประเทศเชงเก้นก่อนหน้านี้หรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you previously visited Australia or any Schengen country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="prev_schengen" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="prev_schengen" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเทศที่เคยเดินทางในเชงเก้น (10 ปีล่าสุด)</span><span class="en-label">Countries visited in the Schengen Area (last 10 years)</span></label>
+        <input type="text" name="schengen_countries">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันที่เข้าเชงเก้นล่าสุด</span><span class="en-label">Date of most recent entry to Schengen (DD/MM/YYYY)</span></label>
+        <input type="text" name="schengen_last_entry" placeholder="วว/ดด/ปปปป">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วันที่ออกจากเชงเก้นล่าสุด</span><span class="en-label">Date of most recent departure from Schengen (DD/MM/YYYY)</span></label>
+        <input type="text" name="schengen_last_exit" placeholder="วว/ดด/ปปปป">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">วัตถุประสงค์การเดินทางครั้งล่าสุด</span><span class="en-label">Purpose of most recent Schengen visit</span></label>
+        <input type="text" name="schengen_last_purpose">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 Visa Refusals -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">2.4 การถูกปฏิเสธวีซ่า / การถูกเนรเทศ / การถูกแบน</div>
+      2.4 Visa Refusals, Deportations &amp; Bans
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยถูกปฏิเสธวีซ่าของประเทศใดก็ตามหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER been refused a visa to any country (Schengen or non-Schengen)?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="visa_refused" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="visa_refused" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">หากใช่ — ระบุประเทศ ประเภทวีซ่า วันที่ถูกปฏิเสธ และเหตุผล</span><span class="en-label">If yes — country, visa type, date of refusal, and reason stated</span></label>
+      <textarea name="visa_refusal_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยถูกเนรเทศหรือถูกขอให้ออกจากประเทศใดหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you ever been deported, removed, or asked to leave any country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="deported" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="deported" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">หากใช่ — รายละเอียด ประเทศ ปี และสถานการณ์</span><span class="en-label">If yes — provide full details including country, year, and circumstances</span></label>
+      <textarea name="deported_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">ขณะนี้คุณอยู่ภายใต้คำสั่งห้ามเข้าประเทศหรือข้อจำกัดการเดินทางหรือไม่? <span class="required-star">★</span></span><span class="en-label">Are you currently subject to any entry ban or travel restriction?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="entry_ban" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="entry_ban" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">หากใช่ — รายละเอียดการแบน ประเทศที่ออก และวันหมดอายุ</span><span class="en-label">If yes — details of the ban, issuing country, and expiry date</span></label>
+      <textarea name="ban_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+  </div>
+
+  <!-- 2.5 Compliance History -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">2.5 ประวัติการปฏิบัติตามกฎวีซ่า</div>
+      2.5 Compliance History
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยอยู่เกินกำหนดวีซ่าหรือระยะเวลาที่ได้รับอนุญาตหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you ever overstayed a visa or permitted period of stay?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="overstay" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="overstay" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:20px;">
+      <label class="field-label"><span class="th-label">หากใช่ — ประเทศ นานแค่ไหน และมีการดำเนินการอย่างไร</span><span class="en-label">If yes — which country, how long, and what action was taken</span></label>
+      <textarea name="overstay_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+  </div>
+</div><!-- /section-card 02 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 06 — FINANCIAL MEANS (หน้า 21-23) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-divider">หมวดที่ 06 — ฐานะการเงิน / Section 06 — Financial Means &amp; Proof of Funds</div>
+<div class="section-card" style="border-radius:0 0 10px 10px;margin-top:0;">
+  <div class="chapter-banner">
+    <div class="chapter-num">06</div>
+    <div>
+      <div class="chapter-title-th">ฐานะการเงิน &amp; หลักฐานทุนทรัพย์</div>
+      <div class="chapter-title-en">Financial Means &amp; Proof of Funds — Evidence of sufficient financial resources for the duration of stay</div>
+    </div>
+  </div>
+
+  <div class="notice-box warn" style="margin:20px 28px 0;">
+    ⚠ ทางการออสเตรเลียต้องการหลักฐานว่าคุณสามารถดูแลตนเองและนักเรียนตลอดระยะเวลาพำนัก เกณฑ์ขั้นต่ำคือ EUR 1,000/เดือน/คน (EUR 2,000/เดือนรวม) บวกค่าเช่า และเงินออมต้องครอบคลุมอย่างน้อยปีแรก<br>
+    <span class="en">Australia authorities require proof that you can support both yourself and the student throughout the entire stay. Minimum threshold: EUR 1,000/month per person (EUR 2,000/month combined) plus rent. Savings must cover at least the full first year.</span>
+  </div>
+
+  <!-- 6.1 Employment & Income -->
+  <div class="subsection" style="margin-top:20px;">
+    <div class="subsection-title">
+      <div class="th">6.1 การจ้างงานและรายได้ของผู้ปกครอง</div>
+      6.1 Guardian's Employment &amp; Income
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">สถานะการจ้างงานปัจจุบัน <span class="required-star">★</span></span><span class="en-label">Current employment status</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="employment_status" value="employed_full"><span class="option-text"><span class="th">พนักงานประจำ (เต็มเวลา)</span><span class="en">Employed — full-time</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="employed_part"><span class="option-text"><span class="th">พนักงานประจำ (พาร์ทไทม์)</span><span class="en">Employed — part-time</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="self"><span class="option-text"><span class="th">ประกอบอาชีพอิสระ / ฟรีแลนซ์</span><span class="en">Self-employed / Freelancer</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="business"><span class="option-text"><span class="th">เจ้าของกิจการ</span><span class="en">Business owner</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="retired"><span class="option-text"><span class="th">เกษียณอายุ / รับเงินบำนาญ</span><span class="en">Retired — pension</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="career_break"><span class="option-text"><span class="th">หยุดพักชั่วคราว / ลาหยุดยาว</span><span class="en">Career break / sabbatical</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="spouse_support"><span class="option-text"><span class="th">ดูแลโดยคู่สมรส</span><span class="en">Supported by spouse/partner</span></span></label>
+        <label class="option-item"><input type="radio" name="employment_status" value="other"><span class="option-text"><span class="th">อื่น ๆ</span><span class="en">Other</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อนายจ้าง / ชื่อธุรกิจ</span><span class="en-label">Employer Name / Business Name</span></label>
+        <input type="text" name="employer_name">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ตำแหน่งงาน / บทบาท</span><span class="en-label">Job Title / Professional Role</span></label>
+        <input type="text" name="job_title">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ระยะเวลาทำงาน / ดำเนินธุรกิจ</span><span class="en-label">Duration of current employment / business</span></label>
+        <input type="text" name="employment_duration" placeholder="เช่น 5 ปี / e.g. 5 years">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เงินเดือนสุทธิต่อเดือน (สกุลเงินท้องถิ่น) <span class="required-star">★</span></span><span class="en-label">Monthly Net Salary (home currency — state currency)</span></label>
+        <input type="text" name="salary_local" placeholder="เช่น 50,000 THB">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เงินเดือนสุทธิต่อเดือน (เทียบเท่า EUR) <span class="required-star">★</span></span><span class="en-label">Monthly Net Salary (EUR equivalent)</span></label>
+        <input type="text" name="salary_eur" placeholder="เช่น 1,300 EUR">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">รายได้รวมต่อปี (เทียบเท่า EUR)</span><span class="en-label">Annual Gross Income (EUR equivalent)</span></label>
+        <input type="text" name="annual_income">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อธนาคารหลัก</span><span class="en-label">Name of Bank — Primary Account</span></label>
+        <input type="text" name="bank_primary">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อธนาคาร — บัญชีสำรอง / ออมทรัพย์</span><span class="en-label">Name of Bank — Secondary / Savings Account</span></label>
+        <input type="text" name="bank_secondary">
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.2 Savings & Liquid Assets -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">6.2 เงินออมและสินทรัพย์สภาพคล่อง</div>
+      6.2 Savings &amp; Liquid Assets
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ยอดรวมบัญชีธนาคารหลัก (เทียบเท่า EUR) <span class="required-star">★</span></span><span class="en-label">Total Balance — Primary Bank Account (EUR equivalent)</span></label>
+        <input type="text" name="balance_primary">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ยอดรวมบัญชีออมทรัพย์ / เงินฝาก (เทียบเท่า EUR)</span><span class="en-label">Total Balance — Savings / Deposit Account (EUR equivalent)</span></label>
+        <input type="text" name="balance_savings">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">มูลค่ารวมการลงทุน / หุ้น / พันธบัตร (เทียบเท่า EUR)</span><span class="en-label">Total Value of Investments / Stocks / Bonds (EUR equiv.)</span></label>
+        <input type="text" name="investments">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">มูลค่ารวมสินทรัพย์ถาวร (ที่ดิน บ้าน ยานพาหนะ) (เทียบเท่า EUR)</span><span class="en-label">Total Value of Fixed Assets (property, land, vehicles) — EUR equiv.</span></label>
+        <input type="text" name="fixed_assets">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ยอดรวมสภาพคล่องทั้งหมด (EUR) <span class="required-star">★</span></span><span class="en-label">Total Combined Liquid Funds Available (EUR)</span></label>
+        <input type="text" name="total_liquid">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ช่วงเวลาที่สเตทเมนท์ธนาคารครอบคลุม</span><span class="en-label">Period covered by attached bank statements</span></label>
+        <input type="text" name="statement_period" placeholder="เช่น ม.ค.-มิ.ย. 2568">
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.3 Additional Income Sources -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">6.3 แหล่งรายได้เพิ่มเติม</div>
+      6.3 Additional Income Sources
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณมีแหล่งรายได้อื่น ๆ หรือไม่? (เลือกได้มากกว่า 1 ข้อ)</span><span class="en-label">Do you have additional sources of income? (tick all that apply)</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="checkbox" name="add_income_rental"><span class="option-text"><span class="th">รายได้จากการให้เช่าอสังหาริมทรัพย์</span><span class="en">Rental income from property</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_dividend"><span class="option-text"><span class="th">เงินปันผล / รายได้จากการลงทุน</span><span class="en">Dividend / investment income</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_pension"><span class="option-text"><span class="th">บำนาญจากรัฐบาล / ผลประโยชน์เกษียณ</span><span class="en">Government pension / retirement benefit</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_remit"><span class="option-text"><span class="th">การโอนเงินจากต่างประเทศ</span><span class="en">Remittances from abroad</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_alimony"><span class="option-text"><span class="th">ค่าเลี้ยงดู</span><span class="en">Alimony / maintenance payments</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_profit"><span class="option-text"><span class="th">ผลกำไรจากธุรกิจ</span><span class="en">Business profit distributions</span></span></label>
+        <label class="option-item"><input type="checkbox" name="add_income_other"><span class="option-text"><span class="th">อื่น ๆ</span><span class="en">Other</span></span></label>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">รายได้เพิ่มเติมรวมต่อเดือน (EUR)</span><span class="en-label">Total additional monthly income from above sources (EUR)</span></label>
+        <input type="text" name="add_income_total">
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.4 Financial Sponsor -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">6.4 ผู้สนับสนุนทางการเงิน (ถ้ามี)</div>
+      6.4 Financial Sponsor (if applicable)
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">มีบุคคลที่สามสนับสนุนค่าใช้จ่ายในการพำนักหรือไม่? <span class="required-star">★</span></span><span class="en-label">Is any part of your stay sponsored by a third party?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="third_sponsor" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="third_sponsor" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อ-นามสกุลผู้สนับสนุน</span><span class="en-label">Sponsor's Full Name</span></label>
+        <input type="text" name="sponsor_name">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ความสัมพันธ์กับผู้สมัคร</span><span class="en-label">Sponsor's Relationship to You</span></label>
+        <input type="text" name="sponsor_relation">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ที่อยู่ผู้สนับสนุน</span><span class="en-label">Sponsor's Address</span></label>
+        <input type="text" name="sponsor_address">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">จำนวนเงินที่ผู้สนับสนุนสนับสนุนต่อเดือน (EUR)</span><span class="en-label">Sponsor's Monthly Commitment Amount (EUR)</span></label>
+        <input type="text" name="sponsor_amount">
+      </div>
+    </div>
+  </div>
+</div><!-- /section-card 06 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 09 — TIES TO HOME COUNTRY (หน้า 32-34) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-divider">หมวดที่ 09 — ความผูกพันกับประเทศบ้านเกิด / Section 09 — Ties to Home Country &amp; Intention to Return</div>
+<div class="section-card" style="border-radius:0 0 10px 10px;margin-top:0;">
+  <div class="chapter-banner">
+    <div class="chapter-num">09</div>
+    <div>
+      <div class="chapter-title-th">ความผูกพันกับประเทศบ้านเกิด &amp; ความตั้งใจที่จะกลับ</div>
+      <div class="chapter-title-en">Ties to Home Country &amp; Intention to Return — Evidence of your intention and ability to return home</div>
+    </div>
+  </div>
+  <div class="notice-box info" style="margin:20px 28px 0;">
+    การแสดงความผูกพันที่แข็งแกร่งกับประเทศบ้านเกิดมีความสำคัญต่อการอนุมัติวีซ่า เจ้าหน้าที่ต้องพอใจว่าคุณไม่ได้ตั้งใจอยู่ในออสเตรเลียเกินระยะเวลาที่ได้รับอนุญาต<br>
+    <span class="en">Demonstrating strong ties to your home country is essential for visa approval. Officers must be satisfied that you do not intend to remain in Australia beyond the permitted period.</span>
+  </div>
+
+  <!-- 9.1 Real Estate -->
+  <div class="subsection" style="margin-top:20px;">
+    <div class="subsection-title">
+      <div class="th">9.1 การเป็นเจ้าของอสังหาริมทรัพย์</div>
+      9.1 Real Estate &amp; Property Ownership
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณมีอสังหาริมทรัพย์ในประเทศบ้านเกิดหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you own real estate in your home country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="owns_property" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="owns_property" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ประเภทอสังหาริมทรัพย์</span><span class="en-label">Type of property (house, apartment, land, commercial)</span></label>
+        <input type="text" name="property_type" placeholder="เช่น บ้าน / ที่ดิน">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">เมืองและประเทศที่ตั้งทรัพย์สิน</span><span class="en-label">City and country of property</span></label>
+        <input type="text" name="property_location">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">มูลค่าตลาดโดยประมาณ (เทียบเท่า EUR)</span><span class="en-label">Approximate current market value (EUR equiv.)</span></label>
+        <input type="text" name="property_value">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">สถานะอสังหาริมทรัพย์</span><span class="en-label">Is the property currently occupied / rented?</span></label>
+        <div class="options-grid" style="margin-top:8px;">
+          <label class="option-item"><input type="radio" name="property_status" value="owner_occupied"><span class="option-text"><span class="th">เจ้าของอยู่เอง</span><span class="en">Owner-occupied</span></span></label>
+          <label class="option-item"><input type="radio" name="property_status" value="rented"><span class="option-text"><span class="th">ให้เช่า</span><span class="en">Rented out to tenant</span></span></label>
+          <label class="option-item"><input type="radio" name="property_status" value="vacant"><span class="option-text"><span class="th">ว่าง</span><span class="en">Vacant</span></span></label>
+          <label class="option-item"><input type="radio" name="property_status" value="na"><span class="option-text"><span class="th">ไม่ระบุ</span><span class="en">N/A</span></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">หากให้เช่า — รายได้ค่าเช่าต่อเดือน (เทียบเท่า EUR)</span><span class="en-label">If rented — monthly rental income received (EUR equiv.)</span></label>
+        <input type="text" name="rental_income">
+      </div>
+    </div>
+  </div>
+
+  <!-- 9.2 Business Interests -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">9.2 ธุรกิจในประเทศบ้านเกิด</div>
+      9.2 Business Interests in Home Country
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณเป็นเจ้าของหรือถือหุ้นในธุรกิจในประเทศบ้านเกิดหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you own or co-own a business in your home country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="owns_business" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="owns_business" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อและประเภทธุรกิจ / อุตสาหกรรม</span><span class="en-label">Business name and type / industry</span></label>
+        <input type="text" name="business_name">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">บทบาทของคุณในธุรกิจ</span><span class="en-label">Your role in the business</span></label>
+        <input type="text" name="business_role">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">รายได้รวมต่อปีโดยประมาณ (เทียบเท่า EUR)</span><span class="en-label">Approximate annual turnover (EUR equiv.)</span></label>
+        <input type="text" name="business_turnover">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">จำนวนพนักงาน</span><span class="en-label">Number of employees</span></label>
+        <input type="text" name="business_employees">
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ใครจะดูแลธุรกิจระหว่างที่คุณไม่อยู่?</span><span class="en-label">Who will manage the business during your absence?</span></label>
+        <input type="text" name="business_manager">
+      </div>
+    </div>
+  </div>
+
+  <!-- 9.3 Family Remaining -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">9.3 ครอบครัวที่อยู่ในประเทศบ้านเกิด</div>
+      9.3 Family Remaining in Home Country
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คู่สมรส / คู่ชีวิตจะอยู่ในประเทศบ้านเกิดหรือไม่? <span class="required-star">★</span></span><span class="en-label">Will your spouse / partner remain in your home country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="spouse_remain" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="spouse_remain" value="no_accompany"><span class="option-text"><span class="th">ไม่ — มาออสเตรเลียด้วย</span><span class="en">No — accompanying me to Australia</span></span></label>
+        <label class="option-item"><input type="radio" name="spouse_remain" value="na"><span class="option-text"><span class="th">ไม่ระบุ</span><span class="en">Not applicable</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">มีบุตรอื่น (อายุต่ำกว่า 18 ปี) อยู่ที่บ้านหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you have other children (under 18) remaining at home?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="children_home" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="children_home" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">จำนวนและอายุบุตรที่อยู่ที่บ้าน</span><span class="en-label">Number of children remaining at home (ages)</span></label>
+        <input type="text" name="children_home_ages" placeholder="เช่น 2 คน อายุ 10 และ 14 ปี">
+      </div>
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">มีพ่อแม่สูงอายุหรือผู้พึ่งพาที่ต้องการดูแลหรือไม่?</span><span class="en-label">Do you have elderly parents or dependants requiring your periodic return?</span></label>
+        <div class="options-grid" style="margin-top:8px;">
+          <label class="option-item"><input type="radio" name="elderly_dependants" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+          <label class="option-item"><input type="radio" name="elderly_dependants" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อและความสัมพันธ์ของผู้พึ่งพาที่อยู่ที่บ้าน</span><span class="en-label">Name and relationship of dependants at home</span></label>
+        <input type="text" name="dependants_names">
+      </div>
+    </div>
+  </div>
+
+  <!-- 9.4 Employment Ties -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">9.4 ความผูกพันด้านการจ้างงานในประเทศบ้านเกิด</div>
+      9.4 Employment Ties to Home Country
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณมีตำแหน่งงานยืนยันที่จะกลับไปหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you have a confirmed employment position to return to?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="job_return" value="yes_contract"><span class="option-text"><span class="th">ใช่ — แนบสัญญาจ้าง / LOI</span><span class="en">Yes — employment contract / LOI attached</span></span></label>
+        <label class="option-item"><input type="radio" name="job_return" value="yes_self"><span class="option-text"><span class="th">ใช่ — ประกอบอาชีพอิสระ / มีธุรกิจ</span><span class="en">Yes — self-employed / business to return to</span></span></label>
+        <label class="option-item"><input type="radio" name="job_return" value="no_break"><span class="option-text"><span class="th">ไม่มี — หยุดพักจากงาน</span><span class="en">No — career break</span></span></label>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ชื่อนายจ้างและตำแหน่งที่จะกลับไป</span><span class="en-label">Employer name and position to return to</span></label>
+        <input type="text" name="return_employer">
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">นายจ้างอนุมัติการลาอย่างเป็นทางการหรือไม่?</span><span class="en-label">Has your employer formally granted leave of absence?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="leave_granted" value="yes_letter"><span class="option-text"><span class="th">ใช่ — แนบจดหมายอนุมัติการลา</span><span class="en">Yes — letter of leave attached</span></span></label>
+        <label class="option-item"><input type="radio" name="leave_granted" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+        <label class="option-item"><input type="radio" name="leave_granted" value="self_na"><span class="option-text"><span class="th">ประกอบอาชีพอิสระ / ไม่ระบุ</span><span class="en">Self-employed / not applicable</span></span></label>
+      </div>
+    </div>
+    <div class="field-row single">
+      <div class="field-item">
+        <label class="field-label"><span class="th-label">ระยะเวลาการอนุมัติการลา</span><span class="en-label">Duration of approved leave</span></label>
+        <input type="text" name="leave_duration" placeholder="เช่น 12 เดือน / e.g. 12 months">
+      </div>
+    </div>
+  </div>
+
+  <!-- 9.5 Statement of Intent to Return -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">9.5 คำแถลงความตั้งใจที่จะกลับบ้าน</div>
+      9.5 Statement of Intent to Return
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label">
+        <span class="th-label">อธิบายแผนการที่ชัดเจนของคุณ หลังจากที่นักเรียนเรียนจบ คุณจะไปที่ไหน ทำอะไร และทำไมถึงจะกลับ? <span class="required-star">★</span></span>
+        <span class="en-label">In your own words, describe your concrete plans AFTER the student's study programme ends. Where will you go, what will you do, and why will you return? (Minimum 150 words — this is evaluated carefully.)</span>
+      </label>
+      <textarea name="intent_statement" style="min-height:150px;" placeholder="กรุณาเขียนอธิบายเป็นภาษาไทยหรืออังกฤษ อย่างน้อย 150 คำ / Please write in Thai or English, minimum 150 words..."></textarea>
+    </div>
+    <div class="field-item" style="margin-bottom:20px;">
+      <label class="field-label"><span class="th-label">คุณตั้งใจจะตั้งถิ่นฐานถาวรในออสเตรเลียหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you intend to settle permanently in Australia?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="intend_settle" value="no_return"><span class="option-text"><span class="th">ไม่ — จะกลับประเทศบ้านเกิด</span><span class="en">No — I will return to my home country</span></span></label>
+        <label class="option-item"><input type="radio" name="intend_settle" value="no_third"><span class="option-text"><span class="th">ไม่ — จะย้ายไปประเทศที่สาม</span><span class="en">No — I will relocate to a third country</span></span></label>
+        <label class="option-item"><input type="radio" name="intend_settle" value="extend"><span class="option-text"><span class="th">ตั้งใจขอต่ออายุการพำนัก (ต้องยื่นขอใหม่)</span><span class="en">I intend to extend my stay (new application required)</span></span></label>
+        <label class="option-item"><input type="radio" name="intend_settle" value="undecided"><span class="option-text"><span class="th">ยังไม่ตัดสินใจ</span><span class="en">Undecided at this time</span></span></label>
+      </div>
+    </div>
+  </div>
+</div><!-- /section-card 09 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 10 — CRIMINAL RECORD & SECURITY (หน้า 35-37) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-divider">หมวดที่ 10 — ประวัติอาชญากรรม / Section 10 — Criminal Record &amp; Security Screening</div>
+<div class="section-card" style="border-radius:0 0 10px 10px;margin-top:0;">
+  <div class="chapter-banner">
+    <div class="chapter-num">10</div>
+    <div>
+      <div class="chapter-title-th">ประวัติอาชญากรรม &amp; การตรวจสอบความมั่นคง</div>
+      <div class="chapter-title-en">Criminal Record &amp; Security Screening — Mandatory declaration — answer all questions truthfully</div>
+    </div>
+  </div>
+  <div class="notice-box danger" style="margin:20px 28px 0;">
+    ℹ การตอบว่า "ใช่" ไม่ได้นำไปสู่การปฏิเสธโดยอัตโนมัติ เจ้าหน้าที่จะประเมินแต่ละกรณีตามสถานการณ์ อย่างไรก็ตาม การให้คำตอบเท็จว่า "ไม่" สำหรับคำถามเหล่านี้จะส่งผลให้ถูกปฏิเสธทันที และอาจถือเป็นความผิดทางอาญา<br>
+    <span class="en">Answering 'Yes' does not automatically result in refusal. Officers assess each case on its individual circumstances. However, providing a false answer of 'No' to any of these questions will result in immediate refusal and may constitute a criminal offence.</span>
+  </div>
+
+  <!-- 10.1 Criminal Convictions -->
+  <div class="subsection" style="margin-top:20px;">
+    <div class="subsection-title">
+      <div class="th">10.1 การถูกตัดสินลงโทษทางอาญา</div>
+      10.1 Criminal Convictions
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยถูกตัดสินว่ากระทำความผิดทางอาญาในประเทศใดก็ตามหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER been convicted of a criminal offence in ANY country?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="convicted" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="convicted" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">หากใช่ — ความผิดที่กระทำ ประเทศ ปี ศาล โทษที่ได้รับ และได้รับโทษแล้วหรือไม่</span><span class="en-label">If yes — offence committed, country, year, court, sentence imposed, whether sentence has been served</span></label>
+      <textarea name="conviction_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">มีคดีอาญาที่ยังอยู่ในระหว่างการสอบสวนหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you have any pending criminal charges or ongoing investigations?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="pending_charges" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="pending_charges" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:20px;">
+      <label class="field-label"><span class="th-label">หากใช่ — อธิบายข้อกล่าวหา ประเทศ และสถานะปัจจุบัน</span><span class="en-label">If yes — describe the charge, country, and current status</span></label>
+      <textarea name="pending_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+  </div>
+
+  <!-- 10.2 Security & Immigration Violations -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">10.2 การละเมิดความมั่นคงและการตรวจคนเข้าเมือง</div>
+      10.2 Security &amp; Immigration Violations
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยถูกห้ามเข้าพื้นที่เชงเก้นหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER been subject to a Schengen Area entry ban?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="schengen_ban" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="schengen_ban" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยมีความเกี่ยวข้องกับผู้ก่อการร้าย กลุ่มหัวรุนแรง หรืออาชญากรรมที่มีการจัดระบบหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER been associated with a terrorist, extremist, or organised crime group?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="terrorist_assoc" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="terrorist_assoc" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยรับราชการในกองทัพหรือกองกำลังกึ่งทหารที่เกี่ยวข้องกับอาชญากรรมสงครามหรือการละเมิดสิทธิมนุษยชนหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER served in an armed force or militia implicated in war crimes or human rights violations?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="war_crimes" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="war_crimes" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยตกเป็นเป้าหมายของหมายจับสีแดงของ INTERPOL หรือหมายจับระหว่างประเทศหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you EVER been the subject of an INTERPOL Red Notice or international arrest warrant?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="interpol" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="interpol" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:20px;">
+      <label class="field-label"><span class="th-label">หากตอบใช่ข้อใดข้อหนึ่งข้างต้น — กรุณาระบุรายละเอียดสำหรับแต่ละข้อ</span><span class="en-label">If yes to ANY of the above — provide full details for each item</span></label>
+      <textarea name="security_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+  </div>
+
+  <!-- 10.3 Additional Security Declarations -->
+  <div class="subsection">
+    <div class="subsection-title">
+      <div class="th">10.3 การแถลงเพิ่มเติมด้านความมั่นคง</div>
+      10.3 Additional Security Declarations
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">คุณก่อให้เกิดความเสี่ยงด้านสาธารณสุขหรือไม่? <span class="required-star">★</span></span><span class="en-label">Do you pose any known public health risk?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="health_risk" value="yes"><span class="option-text"><span class="th">ใช่ — แนบรายละเอียด</span><span class="en">Yes — details attached</span></span></label>
+        <label class="option-item"><input type="radio" name="health_risk" value="no"><span class="option-text"><span class="th">ไม่มี</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:16px;">
+      <label class="field-label"><span class="th-label">เคยถูกปฏิเสธหรือเพิกถอนใบอนุญาตถิ่นพำนักในออสเตรเลียหรือไม่? <span class="required-star">★</span></span><span class="en-label">Have you previously been refused or revoked an Australian residence permit?</span></label>
+      <div class="options-grid">
+        <label class="option-item"><input type="radio" name="permit_refused" value="yes"><span class="option-text"><span class="th">ใช่</span><span class="en">Yes</span></span></label>
+        <label class="option-item"><input type="radio" name="permit_refused" value="no"><span class="option-text"><span class="th">ไม่เคย</span><span class="en">No</span></span></label>
+      </div>
+    </div>
+    <div class="field-item" style="margin-bottom:20px;">
+      <label class="field-label"><span class="th-label">หากใช่ — อธิบายสถานการณ์ วันที่ และผลลัพธ์</span><span class="en-label">If yes — explain circumstances, date, and resolution</span></label>
+      <textarea name="permit_refused_details" placeholder="ระบุรายละเอียด..."></textarea>
+    </div>
+  </div>
+</div><!-- /section-card 10 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 12 — DOCUMENT SUBMISSION CHECKLIST (หน้า 41-42) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-divider">หมวดที่ 12 — รายการตรวจสอบเอกสาร / Section 12 — Document Submission Checklist</div>
+<div class="section-card" style="border-radius:0 0 10px 10px;margin-top:0;">
+  <div class="chapter-banner">
+    <div class="chapter-num">12</div>
+    <div>
+      <div class="chapter-title-th">รายการตรวจสอบการส่งเอกสาร</div>
+      <div class="chapter-title-en">Document Submission Checklist — Tick each document attached — unticked items must be explained</div>
+    </div>
+  </div>
+  <div class="field-group" style="padding-top:20px;">
+    <div class="notice-box info">
+      เอกสารทุกฉบับที่ไม่ใช่ภาษาอังกฤษหรือภาษาเยอรมัน ต้องแนบคำแปลรับรองมาด้วย สำเนารับรองต้องมีตราประทับอย่างเป็นทางการหรือรับรองโดยทนายความ<br>
+      <span class="en">All documents in languages other than English or German must be accompanied by a certified translation. Certified copies must bear an official stamp or notarisation.</span>
+    </div>
+    <div style="overflow-x:auto;margin-top:16px;">
+    <table class="checklist-table">
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>รายการเอกสาร / Document</th>
+          <th style="width:110px;">ข้อกำหนด / Requirement</th>
+          <th style="width:100px;">แนบแล้ว / Attached</th>
+        </tr>
+      </thead>
+      <tbody id="checklist-body">
+        <!-- Rows inserted by JS -->
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div><!-- /section-card 12 -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- FOOTER ACTIONS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="form-footer no-print" style="margin-top:16px;">
+  <button type="submit" class="btn-success">✉️ ส่งข้อมูล / Submit Form</button>
+  <button type="button" class="btn-primary" onclick="window.print()">🖨️ พิมพ์แบบฟอร์ม / Print Form</button>
+  <button type="button" class="btn-secondary" onclick="clearForm()">🗑️ ล้างข้อมูลทั้งหมด / Clear All</button>
+  <span style="font-size:12px;color:#718096;margin-left:auto;font-family:'Inter';">★ = จำเป็นต้องกรอก / Required &nbsp;|&nbsp; GDPR Protected</span>
+</div>
+
+</div><!-- /page-wrap -->
+</form>
+</div><!-- /main-content -->
+
+<script>
+const GOOGLE_APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby19p0z1_NHqUEjc2s_8tFMm--gW7hk03J-IeJ_Dy-XTxlRcCtP0gxFPsv6uBKF_39x/exec';
+
+// Checklist data
+const docs = [
+  {n:'01', th:'แบบฟอร์มขอวีซ่าออสเตรเลีย (Type D) ที่กรอกครบถ้วนและลงนามแล้ว', en:'Completed official Australian National Visa (Type D) application form — signed', req:'required'},
+  {n:'02', th:'แบบฟอร์มข้อมูลเพิ่มเติมนี้ — ลงนามทุกส่วน', en:'This completed Supplementary Information Form — all sections signed', req:'required'},
+  {n:'03', th:'หนังสือเดินทางที่ยังมีผลบังคับของผู้ปกครอง — สำเนารับรองทุกหน้า', en:"Guardian's valid passport — certified copy of ALL pages", req:'required'},
+  {n:'04', th:'รูปถ่ายชีวมิติของผู้ปกครอง 2 รูป (35mm × 45mm พื้นขาว ถ่ายไม่เกิน 6 เดือน)', en:"Guardian's biometric photographs — 2 × (35mm × 45mm, white background, recent)", req:'required'},
+  {n:'05', th:'สูติบัตรผู้ปกครอง — สำเนารับรองพร้อมคำแปลรับรองเป็นภาษาอังกฤษ', en:"Guardian's birth certificate — certified copy with certified English translation", req:'required'},
+  {n:'06', th:'สูติบัตรนักเรียน — สำเนารับรองพร้อมคำแปลรับรองเป็นภาษาอังกฤษ', en:"Student's birth certificate — certified copy with certified English translation", req:'required'},
+  {n:'07', th:'หลักฐานความเป็นผู้ปกครองตามกฎหมาย / ความสัมพันธ์ทางสายเลือด (ถ้าไม่ชัดเจนจากสูติบัตร)', en:'Proof of legal guardianship / parental relationship (if not obvious from birth certs)', req:'required'},
+  {n:'08', th:'หนังสือเดินทางที่ยังมีผลบังคับของนักเรียน — สำเนารับรองทุกหน้า', en:"Student's valid passport — certified copy of all pages", req:'required'},
+  {n:'09', th:'ใบอนุญาตถิ่นพำนักออสเตรเลียของนักเรียน (หรือใบรับคำขอ)', en:"Student's Australian residence permit (or application receipt)", req:'required'},
+  {n:'10', th:'จดหมายตอบรับของนักเรียนจากสถาบันการศึกษาออสเตรเลีย — ต้นฉบับหรือสำเนารับรอง', en:"Student's Letter of Acceptance from Australian institution — original or certified copy", req:'required'},
+  {n:'11', th:'หลักฐานการลงทะเบียนเรียน / สัญญาโรงเรียน', en:"Student's enrolment confirmation / school contract", req:'required'},
+  {n:'12', th:'หลักฐานการชำระค่าเล่าเรียน หรือจดหมายทุนการศึกษา', en:'Proof of tuition fee payment OR scholarship award letter', req:'required'},
+  {n:'13', th:'สเตทเมนท์ธนาคารของผู้ปกครอง — ทุกบัญชี ย้อนหลัง 6 เดือน', en:"Guardian's bank statements — ALL accounts, last 6 months", req:'required'},
+  {n:'14', th:'สัญญาจ้างงานหรือหนังสือรับรองการจดทะเบียนธุรกิจของผู้ปกครอง', en:"Guardian's employment contract or business registration certificate", req:'required'},
+  {n:'15', th:'สลิปเงินเดือน 3 เดือนล่าสุดของผู้ปกครอง', en:"Guardian's 3 most recent monthly pay slips", req:'required'},
+  {n:'16', th:'การคืนภาษีล่าสุดของผู้ปกครอง', en:"Guardian's most recent annual tax return", req:'required'},
+  {n:'17', th:'กรมธรรม์ประกันสุขภาพของผู้ปกครอง (ขั้นต่ำ EUR 30,000 ครอบคลุมตลอดการพำนัก)', en:"Guardian's health insurance certificate (min. EUR 30,000, full stay)", req:'required'},
+  {n:'18', th:'กรมธรรม์ประกันสุขภาพของนักเรียน', en:"Student's health insurance certificate", req:'required'},
+  {n:'19', th:'หลักฐานที่พักในออสเตรเลีย (สัญญาเช่า จดหมายหอพัก หรือหนังสือรับรองจากครอบครัวเจ้าบ้าน)', en:'Proof of accommodation in Australia (lease, dormitory letter, host family declaration)', req:'required'},
+  {n:'20', th:'หนังสือยินยอมรับรองโนตารี่จากผู้ปกครองที่ไม่ได้เดินทางไปด้วย (ถ้ามี)', en:"Non-accompanying parent's notarised consent letter (if applicable)", req:'ifapplicable'},
+  {n:'21', th:'คำสั่งศาลกรณีผู้ปกครองเดี่ยว (แทนหนังสือยินยอม)', en:"Sole custody court order (if sole custody — replaces consent letter)", req:'ifapplicable'},
+  {n:'22', th:'หนังสือรับรองความประพฤติของผู้ปกครองจากประเทศที่อาศัยอยู่ (5 ปีล่าสุด)', en:"Guardian's criminal record certificate from country/countries of residence (last 5 yrs)", req:'required'},
+  {n:'23', th:'จดหมายคัดย่ออธิบายวัตถุประสงค์ ความจำเป็น และระยะเวลาที่วางแผนพำนัก', en:'Cover letter explaining purpose, necessity, and planned duration of stay', req:'required'},
+  {n:'24', th:'แผนการเดินทางไป-กลับ หรือการยืนยันการจองเที่ยวบิน', en:'Round-trip flight itinerary OR reservation confirmation', req:'required'},
+  {n:'25', th:'หลักฐานความผูกพันกับประเทศบ้านเกิด เช่น โฉนดที่ดิน สัญญาจ้างงาน เอกสารธุรกิจ', en:"Proof of ties to home country — e.g. property deeds, employment letter, business docs", req:'required'},
+  {n:'26', th:'หลักฐานความสามารถทางการเงินของผู้สนับสนุน (ถ้ามีบุคคลที่สามสนับสนุน)', en:"Proof of sponsor's financial capacity (if third-party sponsor)", req:'ifapplicable'},
+  {n:'27', th:'วีซ่า / ใบอนุญาตถิ่นพำนักออสเตรเลียก่อนหน้า (สำเนา)', en:'Any prior Australian visa / residence permit (copy)', req:'ifapplicable'},
+  {n:'28', th:'ทะเบียนสมรส (ถ้าชื่อในทะเบียนสมรสต่างจากชื่อในสูติบัตร)', en:'Marriage certificate (if marital name different from birth name)', req:'ifapplicable'},
+  {n:'29', th:'ผลการเรียน / บันทึกทางวิชาการของนักเรียน', en:"Student's previous school transcripts / academic records", req:'ifapplicable'},
+  {n:'30', th:'เอกสารทางการแพทย์สำหรับความต้องการพิเศษของนักเรียน (ถ้าระบุไว้ในหมวด 8)', en:"Medical documentation for student's special needs (if declared in Section 8)", req:'ifapplicable'},
+];
+
+const tbody = document.getElementById('checklist-body');
+docs.forEach(d => {
+  const tr = document.createElement('tr');
+  const badgeClass = d.req === 'required' ? 'required' : 'ifapplicable';
+  const badgeText = d.req === 'required' ? 'จำเป็น / REQUIRED' : 'ถ้ามี / If applicable';
+  tr.innerHTML = `
+    <td><span class="doc-num">${d.n}</span></td>
+    <td>
+      <div style="font-weight:500;margin-bottom:2px;">${d.th}</div>
+      <div style="font-size:11px;color:#718096;font-family:'Inter';">${d.en}</div>
+    </td>
+    <td><span class="req-badge ${badgeClass}">${badgeText}</span></td>
+    <td>
+      <div class="checklist-attach">
+        <label><input type="radio" name="doc_${d.n}" value="yes"> <span style="font-size:12px;">ใช่ / Yes</span></label>
+        <label><input type="radio" name="doc_${d.n}" value="no"> <span style="font-size:12px;">ไม่ / No</span></label>
+      </div>
+    </td>
+  `;
+  tbody.appendChild(tr);
+});
+
+function clearForm() {
+  if (confirm('ยืนยันการล้างข้อมูลทั้งหมด?\nAre you sure you want to clear all data?')) {
+    document.getElementById('visaForm').reset();
+  }
+}
+
+function submitData() {
+  const form = document.getElementById('visaForm');
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  document.getElementById('loading-overlay').style.display = 'flex';
+
+  const formData = new FormData(form);
+  const dataObj = {};
+  formData.forEach((value, key) => { dataObj[key] = value; });
+  dataObj['timestamp'] = new Date().toLocaleString('th-TH');
+
+  let localRecords = JSON.parse(localStorage.getItem('autVisaRecords') || '[]');
+  localRecords.push(dataObj);
+  localStorage.setItem('autVisaRecords', JSON.stringify(localRecords));
+
+  fetch(GOOGLE_APP_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dataObj)
+  })
+  .then(() => {
+    document.getElementById('loading-overlay').style.display = 'none';
+    alert('✅ ส่งข้อมูลเรียบร้อยแล้ว!\nData submitted successfully to Database & Google Sheets.');
+    form.reset();
+  })
+  .catch(err => {
+    document.getElementById('loading-overlay').style.display = 'none';
+    alert('ข้อมูลถูกบันทึกในระบบท้องถิ่นแล้ว แต่ไม่สามารถส่งเข้า Google Sheets ได้ โปรดตรวจสอบการตั้งค่า URL');
+    form.reset();
+  });
+}
+
+function openAdminLogin() { 
+  document.getElementById('login-modal').style.display = 'flex'; 
+}
+
+function closeAdminLogin() { 
+  document.getElementById('login-modal').style.display = 'none'; 
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('admin_user').value = '';
+  document.getElementById('admin_pass').value = '';
+}
+
+function verifyAdmin() {
+  const u = document.getElementById('admin_user').value;
+  const p = document.getElementById('admin_pass').value;
+  if (u === 'Admin' && p === 'Adminsonglay965') {
+    closeAdminLogin();
+    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'block';
+    document.body.style.background = '#f0f2f5';
+    loadAdminData();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function logoutAdmin() {
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  document.body.style.background = 'var(--gray-bg)';
+}
+
+function loadAdminData() {
+  const tbody = document.getElementById('admin-data-body');
+  tbody.innerHTML = '';
+  let records = JSON.parse(localStorage.getItem('autVisaRecords') || '[]');
+  if (records.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">ไม่มีข้อมูล (No records found in local storage)</td></tr>';
+    return;
+  }
+  records.forEach(r => {
+    let tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.timestamp || '-'}</td>
+      <td><strong>${r.surname || '-'}</strong></td>
+      <td>${r.given_names || '-'}</td>
+      <td>${r.mobile || '-'}</td>
+      <td>${r.email_primary || '-'}</td>
+      <td>${r.passport_no || '-'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>
